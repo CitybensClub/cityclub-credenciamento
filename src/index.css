@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/inter';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --preto: #0a0a0a;
+  --amarelo: #ffd400;
+  --fundo: #ffffff;
+  --fundo-suave: #f9f9f6;
+  --cartao: #ffffff;
+  --texto: #0a0a0a;
+  --texto-suave: #63635f;
+  --borda: #e4e4df;
+  --campo: #a3a39d;
+  --destaque-suave: #fff3c0;
+  --destaque-texto: #0a0a0a;
+  --perigo: #b91c1c;
+  --perigo-suave: #fef0f0;
+  --sucesso: #166534;
+  --sucesso-suave: #eaf7ee;
+  --info: #1e4f9c;
+  --info-suave: #ecf2fc;
+  color-scheme: light;
+}
+.dark {
+  --fundo: #111110;
+  --fundo-suave: #171716;
+  --cartao: #1d1d1b;
+  --texto: #f5f5f1;
+  --texto-suave: #b1b1aa;
+  --borda: #353532;
+  --campo: #75756f;
+  --destaque-suave: #4a4005;
+  --destaque-texto: #ffe769;
+  --perigo: #fca5a5;
+  --perigo-suave: #3d1717;
+  --sucesso: #86e0a3;
+  --sucesso-suave: #12331d;
+  --info: #a9c8fb;
+  --info-suave: #16294a;
+  color-scheme: dark;
+}
+@theme inline {
+  --color-preto: var(--preto);
+  --color-amarelo: var(--amarelo);
+  --color-fundo: var(--fundo);
+  --color-suave: var(--fundo-suave);
+  --color-cartao: var(--cartao);
+  --color-texto: var(--texto);
+  --color-apoio: var(--texto-suave);
+  --color-borda: var(--borda);
+  --color-campo: var(--campo);
+  --color-destaque: var(--destaque-suave);
+  --color-destaque-texto: var(--destaque-texto);
+  --color-perigo: var(--perigo);
+  --color-perigo-suave: var(--perigo-suave);
+  --color-sucesso: var(--sucesso);
+  --color-sucesso-suave: var(--sucesso-suave);
+  --color-info: var(--info);
+  --color-info-suave: var(--info-suave);
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-titulo: 'Archivo Variable', 'Inter Variable', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+@layer base {
+  body { background: var(--fundo); color: var(--texto); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-titulo); letter-spacing: -0.02em; text-wrap: balance; }
+  button, [role='button'], summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.55; }
+  :focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+  dialog::backdrop { background: rgb(0 0 0 / 0.55); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+}
+@utility rotulo { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--texto-suave); }
+@utility sobretitulo { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--texto-suave); }
+@utility campo {
+  width: 100%; min-height: 44px; border: 1px solid var(--borda); border-radius: 12px; background: var(--cartao);
+  padding: 10px 14px; font-size: 1rem; color: var(--texto);
+  &::placeholder { color: var(--campo); }
+  &[aria-invalid='true'] { border-color: var(--perigo); }
+}
